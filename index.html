@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sudoku Game</title>
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
     <div class="container">
         <header>
@@ -18,9 +20,9 @@
 
         <main>
             <div id="sudoku-grid" class="grid"></div>
-            
+
             <div class="controls">
-                <button id="check-btn" class="btn btn-primary">Check Solution</button>
+                <button id="check-btn" class="btn btn-primary">Show Solution</button>
                 <button id="new-game-btn" class="btn btn-secondary">New Game</button>
             </div>
         </main>
@@ -30,12 +32,23 @@
     <div id="success-modal" class="modal">
         <div class="modal-content">
             <h2>🎉 Congratulations! 🎉</h2>
-            <p>You solved the puzzle!</p>
+            <p>You solved the puzzle correctly!</p>
             <p>Time: <span id="final-time">00:00</span></p>
-            <button id="close-modal-btn" class="btn btn-primary">Close</button>
+            <button id="close-success-btn" class="btn btn-primary">Close</button>
+        </div>
+    </div>
+
+    <!-- Failure Modal -->
+    <div id="failure-modal" class="modal">
+        <div class="modal-content failure">
+            <h2>😔 You Failed!</h2>
+            <p>Here's the solution...</p>
+            <p>Time spent: <span id="failure-time">00:00</span></p>
+            <button id="close-failure-btn" class="btn btn-secondary">Close</button>
         </div>
     </div>
 
     <script src="game.js"></script>
 </body>
+
 </html>

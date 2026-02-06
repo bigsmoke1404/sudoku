@@ -309,16 +309,28 @@ function handleInput(event) {
 // ============================================
 
 /**
- * Check if the solution is correct
+ * Check solution and show appropriate modal
  */
 function checkSolution() {
     if (!isGameActive) return;
 
+    // Check if the puzzle is correctly solved
     if (isPuzzleSolved()) {
+        // User won!
         stopTimer();
         showSuccessModal();
     } else {
-        alert('The puzzle is not yet solved correctly. Keep trying!');
+        // User failed - show the solution
+        puzzle = solution.map(row => [...row]);
+        stopTimer();
+
+        // Re-render the grid with the solution
+        renderGrid();
+
+        // Show failure modal after brief delay
+        setTimeout(() => {
+            showFailureModal();
+        }, 300);
     }
 }
 
@@ -353,10 +365,32 @@ function showSuccessModal() {
 }
 
 /**
+ * Show failure modal
+ */
+function showFailureModal() {
+    const modal = document.getElementById('failure-modal');
+    const failureTime = document.getElementById('failure-time');
+
+    const minutes = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    failureTime.textContent = `${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+    modal.classList.add('active');
+}
+
+/**
  * Close success modal
  */
-function closeModal() {
+function closeSuccessModal() {
     const modal = document.getElementById('success-modal');
+    modal.classList.remove('active');
+}
+
+/**
+ * Close failure modal
+ */
+function closeFailureModal() {
+    const modal = document.getElementById('failure-modal');
     modal.classList.remove('active');
 }
 
@@ -371,5 +405,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Button event listeners
     document.getElementById('check-btn').addEventListener('click', checkSolution);
     document.getElementById('new-game-btn').addEventListener('click', newGame);
-    document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+    document.getElementById('close-success-btn').addEventListener('click', closeSuccessModal);
+    document.getElementById('close-failure-btn').addEventListener('click', closeFailureModal);
 });
